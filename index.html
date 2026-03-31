@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anthocyanin Scanner Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Anthocyanin Scanner</h1>
+    <p>ระบบตรวจวัดความสดอัจฉริยะ</p>
+  </header>
+
+  <main>
+    <section id="camera-section">
+      <div class="video-container">
+        <video id="video" autoplay playsinline></video>
+        <div class="scanner-guide"></div>
+      </div>
+      <canvas id="capture" hidden></canvas>
+      
+      <div id="controls">
+        <button id="btn-scan" class="btn-primary">📷 สแกนจากกล้อง</button>
+        <div class="upload-wrapper">
+          <label for="upload-img" class="btn-secondary">🖼️ เลือกรูปจากเครื่อง</label>
+          <input type="file" id="upload-img" accept="image/*" hidden />
+        </div>
+      </div>
+      
+      <div class="input-group">
+        <label>อุณหภูมิที่จัดเก็บจริง (°C): 
+          <input id="temp" type="number" value="4" step="1" />
+        </label>
+      </div>
+    </section>
+
+    <section id="result-card" class="card" style="display:none;">
+      <h2>📊 ผลการวิเคราะห์</h2>
+      <div class="result-grid">
+        <div class="result-main">
+          <div id="color-preview"></div>
+          <div class="index-box">
+            <span>ดัชนีความสด</span>
+            <strong id="freshness">-</strong>
+          </div>
+        </div>
+        <div class="result-details">
+          <p>คงเหลือประมาณ: <strong id="days">-</strong> วัน</p>
+          <p>ค่าสี Lab: <small id="lab">-</small></p>
+        </div>
+      </div>
+      
+      <div id="advice-box" class="advice-box">
+        <p id="advice-text"></p>
+        <strong id="recipe-text"></strong>
+      </div>
+
+      <button id="btn-trace" class="btn-outline">🔍 ตรวจสอบย้อนกลับ (Blockchain)</button>
+      <div id="trace" class="trace-info"></div>
+    </section>
+
+    <section id="history" class="card">
+      <h3>🕒 ประวัติการสแกนล่าสุด</h3>
+      <ul id="scan-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2026 Anthocyanin Web Scanner Demo</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

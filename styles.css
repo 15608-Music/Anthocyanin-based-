@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;margin:0;padding:0;background:#f0f2f5;color:#333;line-height:1.5}
+header{background:#1a365d;color:white;padding:20px 16px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+header h1{margin:0;font-size:24px}
+header p{margin:5px 0 0;font-size:14px;opacity:0.8}
+
+main{max-width:500px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:white;padding:16px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+
+/* กล้องและ Scanner Guide */
+.video-container {
+    position: relative;
+    width: 100%;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    line-height: 0;
+}
+video{width:100%;height:auto}
+.scanner-guide {
+    position: absolute;
+    top: 50%; left: 10%; width: 80%; height: 2px;
+    background: rgba(255,255,255,0.5);
+    border: 1px dashed #3182ce;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#controls{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.input-group{margin-top:12px; font-size:14px}
+.input-group input{width:60px;padding:4px;border-radius:4px;border:1px solid #ccc}
+
+button, .btn-secondary{
+    border:none;padding:12px;border-radius:8px;cursor:pointer;
+    font-weight:bold;text-align:center;font-size:14px;transition:0.2s;
+}
+.btn-primary{background:#3182ce;color:white}
+.btn-secondary{background:#e2e8f0;color:#2d3748;display:block}
+.btn-outline{background:none;border:1px solid #3182ce;color:#3182ce;width:100%;margin-top:10px}
+
+/* ผลลัพธ์ */
+.result-grid{display:flex;gap:16px;align-items:center;margin:15px 0}
+#color-preview{width:60px;height:60px;border-radius:12px;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,0.2)}
+.index-box strong{font-size:28px;color:#2b6cb0;display:block}
+.advice-box{background:#fffaf0;padding:12px;border-radius:8px;border-left:4px solid #ed8936;margin-bottom:10px}
+
+#scan-list{list-style:none;padding:0}
+#scan-list li{padding:10px;border-bottom:1px solid #edf2f7;display:flex;align-items:center;gap:10px;font-size:13px}
+
+footer{text-align:center;padding:20px;color:#a0aec0}
