@@ -3,71 +3,75 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Anthocyanin Scanner Pro</title>
+  <title>Smart Anthocyanin Scanner</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
-    <h1>Anthocyanin Scanner</h1>
-    <p>ระบบตรวจวัดความสดอัจฉริยะ</p>
+    <h1>Smart Anthocyanin Scanner</h1>
+    <p>นวัตกรรมตรวจสอบความสดอัจฉริยะ (Blockchain Verified)</p>
   </header>
 
   <main>
-    <section id="camera-section">
+    <section id="camera-section" class="card">
       <div class="video-container">
         <video id="video" autoplay playsinline></video>
         <div class="scanner-guide"></div>
+        <div class="scan-overlay">วางแถบสีให้ตรงเส้นประ</div>
       </div>
       <canvas id="capture" hidden></canvas>
       
       <div id="controls">
-        <button id="btn-scan" class="btn-primary">📷 สแกนจากกล้อง</button>
-        <div class="upload-wrapper">
-          <label for="upload-img" class="btn-secondary">🖼️ เลือกรูปจากเครื่อง</label>
-          <input type="file" id="upload-img" accept="image/*" hidden />
-        </div>
+        <button id="btn-scan" class="btn-primary">📷 สแกนสดจากกล้อง</button>
+        <label for="upload-img" class="btn-secondary">🖼️ อัปโหลดรูปถ่าย</label>
+        <input type="file" id="upload-img" accept="image/*" hidden />
       </div>
       
       <div class="input-group">
-        <label>อุณหภูมิที่จัดเก็บจริง (°C): 
-          <input id="temp" type="number" value="4" step="1" />
-        </label>
+        <label>อุณหภูมิที่จัดเก็บจริง: <input id="temp" type="number" value="4" /> °C</label>
       </div>
     </section>
 
     <section id="result-card" class="card" style="display:none;">
-      <h2>📊 ผลการวิเคราะห์</h2>
-      <div class="result-grid">
-        <div class="result-main">
-          <div id="color-preview"></div>
-          <div class="index-box">
-            <span>ดัชนีความสด</span>
-            <strong id="freshness">-</strong>
-          </div>
-        </div>
-        <div class="result-details">
-          <p>คงเหลือประมาณ: <strong id="days">-</strong> วัน</p>
-          <p>ค่าสี Lab: <small id="lab">-</small></p>
-        </div>
-      </div>
+      <h2>📊 ผลการวิเคราะห์นวัตกรรม</h2>
       
-      <div id="advice-box" class="advice-box">
-        <p id="advice-text"></p>
-        <strong id="recipe-text"></strong>
+      <div class="freshness-display">
+        <div id="color-preview"></div>
+        <div class="score-container">
+          <span class="label">ดัชนีความสด (Freshness Index)</span>
+          <strong id="freshness">0%</strong>
+        </div>
       </div>
 
-      <button id="btn-trace" class="btn-outline">🔍 ตรวจสอบย้อนกลับ (Blockchain)</button>
-      <div id="trace" class="trace-info"></div>
+      <div class="prediction-grid">
+        <div class="predict-item">
+          <span>สถานะปัจจุบัน</span>
+          <strong id="status-text">-</strong>
+        </div>
+        <div class="predict-item">
+          <span>คงเหลือ (Shelf-life)</span>
+          <strong id="days-left">-</strong>
+        </div>
+      </div>
+
+      <div id="advice-box" class="advice-box">
+        <h4>🍳 เมนูแนะนำเพื่อลดขยะอาหาร:</h4>
+        <p id="recipe-text"></p>
+      </div>
+
+      <button id="btn-trace" class="btn-outline">🔍 ตรวจสอบแหล่งที่มา (Traceability)</button>
+      <div id="trace-info" class="trace-info"></div>
     </section>
 
-    <section id="history" class="card">
-      <h3>🕒 ประวัติการสแกนล่าสุด</h3>
+    <section class="card">
+      <h3>🕒 ประวัติการตรวจสอบ</h3>
       <ul id="scan-list"></ul>
     </section>
   </main>
 
   <footer>
-    <small>© 2026 Anthocyanin Web Scanner Demo</small>
+    <p>อ้างอิงเทคโนโลยี: Smart Bio-film Integrated with Anthocyanin</p>
+    <small>Data Verified by Blockchain Node</small>
   </footer>
 
   <script src="app.js"></script>
